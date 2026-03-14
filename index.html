@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI TalentForge - Intelligent Workforce Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1 { font-size: 3.5rem; font-weight: 800; }
+        h2 { font-size: 2.8rem; font-weight: 700; }
+        h3 { font-size: 2rem; font-weight: 600; }
+        h4 { font-size: 1.5rem; font-weight: 600; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            background: var(--gradient);
+            color: white;
+            background-size: 200% auto;
+        }
+
+        .btn:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px var(--primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* AI Badge */
+        .ai-badge {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 1rem;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Job Items */
+        .job-section {
+            padding: 4rem 0;
+        }
+
+        .job-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .job-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-type {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.875rem;
+        }
+
+        .match-score {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: var(--success);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            margin-left: 1rem;
+        }
+
+        /* Forms */
+        .form-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: var(--light);
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        .dashboard-sidebar {
+            background: white;
+            padding: 2rem 0;
+            border-right: 1px solid var(--border);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            color: var(--gray);
+            text-decoration: none;
+            padding: 0.75rem 2rem;
+            display: block;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .dashboard-main {
+            padding: 2rem;
+        }
+
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            background: var(--light);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: none;
+            animation: slideIn 0.3s ease;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* AI Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .chatbot.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .chatbot-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 1rem 1rem 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            max-width: 80%;
+        }
+
+        .user-message {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            margin-left: 0.5rem;
+            cursor: pointer;
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+            z-index: 999;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            
+            .stats-grid,
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .stats-grid,
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Chat Toggle -->
+    <div class="chat-toggle" onclick="toggleChatbot()">
+        🤖
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <h4>AI Career Assistant</h4>
+            <span onclick="toggleChatbot()" style="cursor: pointer;">✕</span>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="message ai-message">
+                Hi! I'm your AI career assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything...">
+            <button onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" value="admin@aitalentforge.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="password" value="admin123" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login to Dashboard</button>
+                <p style="text-align: center; margin-top: 1rem; color: var(--gray);">Demo: admin@aitalentforge.com / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Public Website -->
+    <div id="public-site">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container nav-content">
+                <a href="#" class="logo" onclick="showPage('home'); return false;">AI TalentForge</a>
+                <div class="nav-links">
+                    <a onclick="showPage('home')">Home</a>
+                    <a onclick="showPage('jobs')">AI Jobs</a>
+                    <a onclick="showPage('candidates')">AI Candidates</a>
+                    <a onclick="showPage('employers')">For Employers</a>
+                    <a onclick="showPage('educators')">Educators</a>
+                    <a onclick="showPage('about')">About AI</a>
+                    <a onclick="openModal('loginModal')" class="btn-outline" style="padding: 0.5rem 1.5rem;">Admin</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <span class="ai-badge">Powered by Advanced AI</span>
+                    <h1>Where Talent Meets AI Innovation</h1>
+                    <p>Intelligent workforce platform powered by advanced AI to match, train, and elevate careers</p>
+                    <div>
+                        <a class="btn" onclick="showPage('jobs')">Find AI Jobs</a>
+                        <a class="btn btn-secondary" onclick="showPage('employers')" style="margin-left: 1rem;">Hire with AI</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Features -->
+            <section class="container" style="padding: 4rem 0;">
+                <h2 style="text-align: center; margin-bottom: 3rem;">AI-Powered Features</h2>
+                <div class="grid">
+                    <div class="card" onclick="showPage('jobs')">
+                        <span class="ai-badge">95% Accuracy</span>
+                        <h3>AI Job Matching</h3>
+                        <p>Our AI analyzes your skills and experience to find the perfect job matches with 95% accuracy.</p>
+                    </div>
+                    <div class="card" onclick="showPage('candidates')">
+                        <span class="ai-badge">Real-time</span>
+                        <h3>Smart Candidate Screening</h3>
+                        <p>AI-powered screening that ranks candidates based on skills, experience, and cultural fit.</p>
+                    </div>
+                    <div class="card" onclick="showPage('educators')">
+                        <span class="ai-badge">Personalized</span>
+                        <h3>AI Learning Paths</h3>
+                        <p>Personalized learning recommendations based on career goals and skill gaps.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">15,847</div>
+                            <div class="stat-label">AI Placements</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Match Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3,256</div>
+                            <div class="stat-label">AI Employers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">AI Support</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Jobs -->
+            <section class="job-section">
+                <div class="container">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">AI-Recommended Jobs</h2>
+                    <div id="featured-jobs"></div>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a class="btn btn-outline" onclick="showPage('jobs')">View All Jobs</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="form-section">
+                <div class="container">
+                    <div class="form-container">
+                        <h3 style="text-align: center; margin-bottom: 2rem;">Get AI-Powered Career Guidance</h3>
+                        <form onsubmit="handleFormSubmit(event)">
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-input" placeholder="Email Address" required>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-select" required>
+                                    <option value="">Select Career Interest</option>
+                                    <option>AI/ML Engineering</option>
+                                    <option>Data Science</option>
+                                    <option>Software Development</option>
+                                    <option>Product Management</option>
+                                    <option>UX Design</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-textarea" rows="4" placeholder="Tell us about your experience..."></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Get AI Analysis</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Jobs Page -->
+        <div id="jobs-page" class="page" style="display: none;">
+            <div class="container" style="padding: 4rem 0;">
+                <h2 style="margin-bottom: 2rem;">AI-Powered Job Board</h2>
+                
+                <!-- Search and Filter -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <input type="text" class="form-input" id="jobSearch" placeholder="Search jobs..." style="flex: 1;">
+                    <select class="form-select" id="jobTypeFilter" style="width: 200px;">
+                        <option value="">All Types</option>
+                        <option value="Full Time">Full Time</option>
+                        <option value="Part Time">Part Time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                    <button class="btn" onclick="filterJobs()">Search with AI</button>
+                </div>
+
+                <!-- Jobs List -->
+                <div id="jobs-list"></div>
+            </div>
+        </div>
+
+        <!-- Candidates Page -->
+        <div id="candidates-page" class="page" style="display: none;">
+            <div class="container" style="padding: 4rem 0;">
+                <h2 style="margin-bottom: 2rem;">AI Candidate Pool</h2>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <input type="text" class="form-input" id="candidateSearch" placeholder="Search candidates..." style="flex: 1;">
+                    <button class="btn" onclick="filterCandidates()">Find with AI</button>
+                </div>
+
+                <div class="grid" id="candidates-list"></div>
+            </div>
+        </div>
+
+        <!-- Employers Page -->
+        <div id="employers-page" class="page" style="display: none;">
+            <div class="container" style="padding: 4rem 0;">
+                <h2 style="margin-bottom: 2rem;">Hire with AI</h2>
+                
+                <div class="grid" style="margin-bottom: 3rem;">
+                    <div class="card">
+                        <h3>Post a Job</h3>
+                        <p>Let AI find the perfect candidates for your role</p>
+                        <button class="btn" onclick="openModal('postJobModal')">Post with AI</button>
+                    </div>
+                    <div class="card">
+                        <h3>AI Talent Search</h3>
+                        <p>Search our AI-matched candidate pool</p>
+                        <button class="btn" onclick="showPage('candidates')">Search Now</button>
+                    </div>
+                    <div class="card">
+                        <h3>Employer Dashboard</h3>
+                        <p>Manage your jobs and candidates</p>
+                        <button class="btn" onclick="openModal('loginModal')">Login</button>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem;">Why Hire With AI?</h3>
+                <div class="grid">
+                    <div class="card">
+                        <h4>⚡ 3x Faster Hiring</h4>
+                        <p>AI screening reduces time-to-hire by 70%</p>
+                    </div>
+                    <div class="card">
+                        <h4>🎯 98% Match Accuracy</h4>
+                        <p>Find candidates that perfectly fit your requirements</p>
+                    </div>
+                    <div class="card">
+                        <h4>💼 Quality Talent Pool</h4>
+                        <p>Access pre-screened, AI-verified candidates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educators Page -->
+        <div id="educators-page" class="page" style="display: none;">
+            <div class="container" style="padding: 4rem 0;">
+                <h2 style="margin-bottom: 2rem;">AI for Educators</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>AI Curriculum</h3>
+                        <p>Ready-to-use AI and data science curriculum</p>
+                        <button class="btn" onclick="showToast('Curriculum samples sent to your email!')">Download Samples</button>
+                    </div>
+                    <div class="card">
+                        <h3>Student Analytics</h3>
+                        <p>Track student progress with AI insights</p>
+                        <button class="btn" onclick="showToast('Opening analytics dashboard...')">View Dashboard</button>
+                    </div>
+                    <div class="card">
+                        <h3>Career Resources</h3>
+                        <p>AI-powered career guidance materials</p>
+                        <button class="btn" onclick="showToast('Opening resources...')">Access</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page" style="display: none;">
+            <div class="container" style="padding: 4rem 0;">
+                <h2 style="margin-bottom: 2rem;">About AI TalentForge</h2>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3>Our Mission</h3>
+                        <p>To revolutionize workforce development through advanced AI technology, connecting talent with opportunities at unprecedented speed and accuracy.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Our Technology</h3>
+                        <p>Powered by cutting-edge machine learning algorithms that analyze millions of data points to make perfect matches between candidates and employers.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Our Impact</h3>
+                        <p>15,847 successful placements with 98% satisfaction rate from both candidates and employers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <h4>AI TalentForge</h4>
+                        <p style="color: #94a3b8;">Intelligent workforce platform powered by advanced AI</p>
+                    </div>
+                    <div>
+                        <h4>Quick Links</h4>
+                        <ul style="list-style: none;">
+                            <li><a onclick="showPage('home')">Home</a></li>
+                            <li><a onclick="showPage('jobs')">AI Jobs</a></li>
+                            <li><a onclick="showPage('candidates')">AI Candidates</a></li>
+                            <li><a onclick="showPage('employers')">For Employers</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Contact</h4>
+                        <ul style="list-style: none; color: #94a3b8;">
+                            <li>ai@talentforge.com</li>
+                            <li>+1 (888) 555-AI24</li>
+                            <li>AI Tower, Silicon Valley</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>AI Status</h4>
+                        <div>
+                            <span class="badge badge-success">AI Online</span>
+                            <p style="margin-top: 0.5rem; color: #94a3b8;">99.9% Uptime</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 AI TalentForge. All rights reserved. | Powered by Advanced AI</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h2>AI TalentForge Admin</h2>
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <span class="ai-badge" style="margin: 0;">AI Active</span>
+                <button class="btn-outline" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-layout">
+            <div class="dashboard-sidebar">
+                <ul class="sidebar-menu">
+                    <li><a onclick="showDashboardSection('overview')" class="active">AI Overview</a></li>
+                    <li><a onclick="showDashboardSection('leads')">AI Leads</a></li>
+                    <li><a onclick="showDashboardSection('jobs')">AI Jobs</a></li>
+                    <li><a onclick="showDashboardSection('candidates')">AI Candidates</a></li>
+                    <li><a onclick="showDashboardSection('analytics')">AI Analytics</a></li>
+                </ul>
+            </div>
+
+            <div class="dashboard-main" id="dashboard-content">
+                <!-- Overview Section -->
+                <div id="dashboard-overview">
+                    <h2 style="margin-bottom: 2rem;">AI Dashboard Intelligence</h2>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h4>Total AI Placements</h4>
+                            <div class="metric-value">15,847</div>
+                            <span class="badge badge-success">↑ 28%</span>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Active Jobs</h4>
+                            <div class="metric-value">2,356</div>
+                            <span class="badge badge-success">↑ 15%</span>
+                        </div>
+                        <div class="metric-card">
+                            <h4>AI Candidates</h4>
+                            <div class="metric-value">8,942</div>
+                            <span class="badge badge-success">↑ 42%</span>
+                        </div>
+                        <div class="metric-card">
+                            <h4>Match Accuracy</h4>
+                            <div class="metric-value">98.3%</div>
+                            <span class="badge badge-success">↑ 2.1%</span>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <h4 style="margin-bottom: 1rem;">Recent AI Matches</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>AI Score</th>
+                                    <th>Matched Job</th>
+                                    <th>Company</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-matches"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Leads Section -->
+                <div id="dashboard-leads" style="display: none;">
+                    <h2 style="margin-bottom: 2rem;">AI Lead Management</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>AI Score</th>
+                                    <th>Interest</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leads-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Job Modal -->
+    <div class="modal" id="postJobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Post a Job with AI</h3>
+                <span class="close-btn" onclick="closeModal('postJobModal')">&times;</span>
+            </div>
+            <form onsubmit="handlePostJob(event)">
+                <div class="form-group">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Company</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Job Type</label>
+                    <select class="form-select" required>
+                        <option>Full Time</option>
+                        <option>Part Time</option>
+                        <option>Contract</option>
+                        <option>Remote</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Post with AI</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Dummy Data
+        const jobs = [
+            { id: 1, title: 'AI/ML Engineer', company: 'DeepMind', location: 'San Francisco, CA', type: 'Full Time', salary: '$180k - $220k', match: 98 },
+            { id: 2, title: 'Data Scientist', company: 'OpenAI', location: 'Remote', type: 'Full Time', salary: '$160k - $200k', match: 95 },
+            { id: 3, title: 'AI Product Manager', company: 'Google AI', location: 'Mountain View, CA', type: 'Full Time', salary: '$190k - $240k', match: 92 },
+            { id: 4, title: 'Machine Learning Engineer', company: 'Microsoft AI', location: 'Seattle, WA', type: 'Full Time', salary: '$170k - $210k', match: 96 },
+            { id: 5, title: 'AI Research Scientist', company: 'Meta AI', location: 'Menlo Park, CA', type: 'Full Time', salary: '$200k - $250k', match: 94 },
+            { id: 6, title: 'NLP Engineer', company: 'Amazon AI', location: 'Boston, MA', type: 'Full Time', salary: '$165k - $205k', match: 93 },
+            { id: 7, title: 'Computer Vision Engineer', company: 'Tesla AI', location: 'Palo Alto, CA', type: 'Full Time', salary: '$175k - $215k', match: 91 },
+            { id: 8, title: 'AI Ethics Researcher', company: 'Anthropic', location: 'Remote', type: 'Contract', salary: '$150k - $190k', match: 89 }
+        ];
+
+        const candidates = [
+            { id: 1, name: 'Alex Chen', title: 'AI Engineer', experience: '5 years', skills: ['Python', 'TensorFlow', 'PyTorch'], score: 98, location: 'San Francisco' },
+            { id: 2, name: 'Sarah Kim', title: 'Data Scientist', experience: '4 years', skills: ['Python', 'SQL', 'R'], score: 95, location: 'New York' },
+            { id: 3, name: 'Mike Johnson', title: 'ML Engineer', experience: '6 years', skills: ['Python', 'AWS', 'Docker'], score: 96, location: 'Seattle' },
+            { id: 4, name: 'Lisa Wang', title: 'NLP Specialist', experience: '3 years', skills: ['Python', 'NLP', 'Transformers'], score: 97, location: 'Boston' },
+            { id: 5, name: 'James Lee', title: 'AI Architect', experience: '8 years', skills: ['Java', 'Python', 'Kafka'], score: 94, location: 'Austin' },
+            { id: 6, name: 'Emily Davis', title: 'Computer Vision Engineer', experience: '4 years', skills: ['Python', 'OpenCV', 'PyTorch'], score: 93, location: 'San Diego' }
+        ];
+
+        const leads = [
+            { id: 1, name: 'John Smith', email: 'john@email.com', score: 92, interest: 'AI/ML', status: 'New' },
+            { id: 2, name: 'Maria Garcia', email: 'maria@email.com', score: 88, interest: 'Data Science', status: 'Contacted' },
+            { id: 3, name: 'David Brown', email: 'david@email.com', score: 95, interest: 'ML Engineering', status: 'AI Matched' },
+            { id: 4, name: 'Anna Taylor', email: 'anna@email.com', score: 91, interest: 'AI Research', status: 'New' }
+        ];
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById(pageName + '-page').style.display = 'block';
+            
+            if (pageName === 'jobs') displayJobs(jobs);
+            if (pageName === 'candidates') displayCandidates(candidates);
+            if (pageName === 'home') displayFeaturedJobs();
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Display Functions
+        function displayFeaturedJobs() {
+            const container = document.getElementById('featured-jobs');
+            const featured = jobs.slice(0, 4);
+            container.innerHTML = featured.map(job => `
+                <div class="job-item">
+                    <div>
+                        <h3 class="job-title">${job.title}</h3>
+                        <p class="job-company">${job.company} - ${job.location}</p>
+                        <span class="match-score">AI Match: ${job.match}%</span>
+                    </div>
+                    <span class="job-type">${job.type}</span>
+                    <button class="btn" onclick="applyForJob(${job.id})">Apply with AI</button>
+                </div>
+            `).join('');
+        }
+
+        function displayJobs(jobsToShow) {
+            const container = document.getElementById('jobs-list');
+            container.innerHTML = jobsToShow.map(job => `
+                <div class="job-item">
+                    <div>
+                        <h3 class="job-title">${job.title}</h3>
+                        <p class="job-company">${job.company} - ${job.location}</p>
+                        <p style="color: var(--success); font-weight: 600;">${job.salary}</p>
+                        <span class="match-score">AI Match: ${job.match}%</span>
+                    </div>
+                    <span class="job-type">${job.type}</span>
+                    <button class="btn" onclick="applyForJob(${job.id})">Apply with AI</button>
+                </div>
+            `).join('');
+        }
+
+        function displayCandidates(candidatesToShow) {
+            const container = document.getElementById('candidates-list');
+            container.innerHTML = candidatesToShow.map(candidate => `
+                <div class="card">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; background: var(--gradient); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;">
+                            <span style="color: white; font-size: 2rem;">${candidate.name.charAt(0)}</span>
+                        </div>
+                        <h4>${candidate.name}</h4>
+                        <p style="color: var(--gray);">${candidate.title}</p>
+                        <p>${candidate.experience} · ${candidate.location}</p>
+                        <span class="ai-badge">AI Score: ${candidate.score}%</span>
+                        <div style="margin: 1rem 0;">
+                            ${candidate.skills.map(s => `<span class="badge badge-success" style="margin: 0.25rem;">${s}</span>`).join('')}
+                        </div>
+                        <button class="btn" onclick="viewCandidate(${candidate.id})">View Profile</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Functions
+        function filterJobs() {
+            const search = document.getElementById('jobSearch').value.toLowerCase();
+            const type = document.getElementById('jobTypeFilter').value;
+            
+            const filtered = jobs.filter(job => {
+                const matchesSearch = job.title.toLowerCase().includes(search) || 
+                                     job.company.toLowerCase().includes(search);
+                const matchesType = !type || job.type === type;
+                return matchesSearch && matchesType;
+            });
+            
+            displayJobs(filtered);
+            showToast(`AI found ${filtered.length} matching jobs!`);
+        }
+
+        function filterCandidates() {
+            const search = document.getElementById('candidateSearch').value.toLowerCase();
+            const filtered = candidates.filter(c => 
+                c.name.toLowerCase().includes(search) ||
+                c.title.toLowerCase().includes(search) ||
+                c.skills.some(s => s.toLowerCase().includes(search))
+            );
+            displayCandidates(filtered);
+            showToast(`AI found ${filtered.length} matching candidates!`);
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Auth Functions
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email === 'admin@aitalentforge.com' && password === 'admin123') {
+                closeModal('loginModal');
+                document.getElementById('public-site').style.display = 'none';
+                document.getElementById('admin-dashboard').classList.add('active');
+                loadDashboardData();
+                showToast('AI Dashboard activated!');
+            } else {
+                showToast('Invalid credentials!', true);
+            }
+        }
+
+        function logout() {
+            document.getElementById('admin-dashboard').classList.remove('active');
+            document.getElementById('public-site').style.display = 'block';
+            showToast('Logged out successfully');
+        }
+
+        // Dashboard Functions
+        function showDashboardSection(section) {
+            document.querySelectorAll('#dashboard-content > div').forEach(div => {
+                div.style.display = 'none';
+            });
+            document.getElementById('dashboard-' + section).style.display = 'block';
+            
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function loadDashboardData() {
+            const matchesTable = document.getElementById('dashboard-matches');
+            matchesTable.innerHTML = candidates.slice(0, 4).map(c => `
+                <tr>
+                    <td>${c.name}</td>
+                    <td><span class="badge badge-success">${c.score}%</span></td>
+                    <td>${c.title}</td>
+                    <td>${c.location}</td>
+                    <td><span class="badge badge-success">AI Matched</span></td>
+                </tr>
+            `).join('');
+
+            const leadsTable = document.getElementById('leads-table');
+            if (leadsTable) {
+                leadsTable.innerHTML = leads.map(lead => `
+                    <tr>
+                        <td>${lead.name}</td>
+                        <td>${lead.email}</td>
+                        <td><span class="badge badge-success">${lead.score}%</span></td>
+                        <td>${lead.interest}</td>
+                        <td><span class="badge badge-warning">${lead.status}</span></td>
+                        <td><button class="btn" style="padding: 0.25rem 1rem;" onclick="showToast('AI analyzing...')">AI Analyze</button></td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Chatbot Functions
+        function toggleChatbot() {
+            document.getElementById('chatbot').classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messages = document.getElementById('chatMessages');
+            
+            messages.innerHTML += `
+                <div class="message user-message">
+                    ${message}
+                </div>
+            `;
+
+            setTimeout(() => {
+                const responses = [
+                    "Based on your skills, I recommend AI/ML engineering!",
+                    "I found 25 matching jobs for you.",
+                    "Your top skill gap is TensorFlow. Want to learn it?",
+                    "I can help you prepare for AI interviews!"
+                ];
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                
+                messages.innerHTML += `
+                    <div class="message ai-message">
+                        🤖 ${response}
+                    </div>
+                `;
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Action Functions
+        function applyForJob(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            showToast(`AI is optimizing your application for ${job.title}...`);
+            
+            setTimeout(() => {
+                showToast(`✅ AI application complete! Match score: ${job.match}%`);
+            }, 2000);
+        }
+
+        function viewCandidate(candidateId) {
+            const candidate = candidates.find(c => c.id === candidateId);
+            showToast(`Viewing AI profile for ${candidate.name}`);
+            
+            setTimeout(() => {
+                showToast(`AI Analysis: ${candidate.score}% match for senior roles`);
+            }, 1500);
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            showToast('AI analyzing your profile...');
+            
+            setTimeout(() => {
+                showToast('✅ AI analysis complete! Check your email for personalized recommendations.');
+                event.target.reset();
+            }, 2000);
+        }
+
+        function handlePostJob(event) {
+            event.preventDefault();
+            showToast('AI is optimizing your job posting...');
+            
+            setTimeout(() => {
+                showToast('✅ Job posted! AI will start matching candidates immediately.');
+                closeModal('postJobModal');
+                event.target.reset();
+            }, 2000);
+        }
+
+        // Toast Function
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast' + (isError ? ' error' : '');
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+            
+            // Close modal on outside click
+            window.addEventListener('click', function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
